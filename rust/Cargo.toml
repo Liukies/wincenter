@@ -1,0 +1,39 @@
+[package]
+name = "wincenter-cpui"
+version = "2.0.0"
+edition = "2021"
+description = "WinCenter — Windows 窗口居中与尺寸工具"
+publish = false
+
+[lib]
+name = "wincenter"
+
+[[bin]]
+name = "WinCenter-CPUI"
+path = "src/main.rs"
+
+[dependencies]
+cpui = "=0.4.3"
+cpui-desktop = "=0.4.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# 发布版裁掉窗口后端的调试埋点，保留信息、警告和错误。
+tracing = { version = "0.1", default-features = false, features = ["release_max_level_info"] }
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+winresource = { version = "0.1", default-features = false }
+
+[profile.release]
+opt-level = 2
+codegen-units = 1
+lto = "fat"
+strip = true

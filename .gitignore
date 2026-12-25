@@ -1,19 +1,10 @@
-# ---- 打包产物（体积大，不进仓库；需要的去 Release 下载）----
-WinCenter.exe
-WinCenter-quick/
-build/
-dist/
+# ---- 本地工具链和构建产物 ----
+/.tools/
+/rust/target/
+WinCenter-CPUI.exe
 
-# ---- 运行时配置（每台机器不一样，不该进仓库）----
+# ---- 运行时配置 ----
 config.json
-
-# ---- Python ----
-__pycache__/
-*.py[cod]
-*.egg-info/
-.venv/
-venv/
-env/
 
 # ---- 编辑器 / 系统 ----
 .vscode/
